@@ -12,3 +12,9 @@ html[lang="ar"] :is(.eyebrow,.stag,.kvp-grp,.kv-cta-kick,.kv-cta-refs>span,foote
 html[dir="rtl"] .kv-skip{left:auto;right:1rem}
 html[dir="rtl"] footer::before{margin:-4rem max(var(--pad),calc((100% - 1280px)/2 + var(--pad))) 3.6rem auto}
 html[dir="rtl"] [lang="en"]{direction:ltr;unicode-bidi:isolate}
+/* homepage hero: the render keeps its dark side on the left, so the text column stays there (one column, pinned left);
+   the Arabic inside it reads from the right and shares one right edge */
+@media(min-width:900px){
+html[dir="rtl"] .hero .wrap{direction:ltr;display:grid;grid-template-columns:minmax(0,62ch);justify-content:start;justify-items:end}
+html[dir="rtl"] .hero .wrap>*{direction:rtl;text-align:right;max-width:100%}
+}
