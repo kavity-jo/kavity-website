@@ -1,0 +1,14 @@
+/* KAVITY · Arabic pages (v45): right-to-left corrections on top of ui.css and the page sheets, loaded only by /ar/ pages
+   (scripts/ar_v45/ar.css is the source; build.py copies it). Arabic letters join: no letter-spacing, no upper-casing,
+   no italics; every Arabic glyph comes from IBM Plex Sans Arabic, Latin glyphs (codes, brands, standards) keep Inter. */
+html[lang="ar"] body{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;line-height:1.85}
+html[lang="ar"] body :not(svg):not(svg *){letter-spacing:0!important}
+html[lang="ar"] body :is(h1,h2,h3,h4,h5,.display,.eyebrow,button,a,input,textarea,select,label,dt,dd,th,td,li,p,span,b,small,em,i):not([lang="en"]):not([lang="en"] *){font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;text-transform:none!important}
+html[lang="ar"] body :is(em,i,cite,.stag):not([lang="en"]){font-style:normal}
+html[lang="ar"] :is(h1,h2,h3,.display){line-height:1.35!important}
+html[lang="ar"] .display{font-weight:400}
+html[lang="ar"] .display b{font-weight:700}
+html[lang="ar"] :is(.eyebrow,.stag,.kvp-grp,.kv-cta-kick,.kv-cta-refs>span,footer h5,dt){font-size:max(13px,.8em)}
+html[dir="rtl"] .kv-skip{left:auto;right:1rem}
+html[dir="rtl"] footer::before{margin:-4rem max(var(--pad),calc((100% - 1280px)/2 + var(--pad))) 3.6rem auto}
+html[dir="rtl"] [lang="en"]{direction:ltr;unicode-bidi:isolate}
