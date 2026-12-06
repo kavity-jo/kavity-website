@@ -15,6 +15,36 @@ html[dir="rtl"] [lang="en"]{direction:ltr;unicode-bidi:isolate}
 /* homepage hero: the render keeps its dark side on the left, so the text column stays there (one column, pinned left);
    the Arabic inside it reads from the right and shares one right edge */
 @media(min-width:900px){
-html[dir="rtl"] .hero .wrap{direction:ltr;display:grid;grid-template-columns:minmax(0,62ch);justify-content:start;justify-items:end}
+html[dir="rtl"] .hero .wrap{direction:ltr;display:grid;grid-template-columns:minmax(0,52ch);justify-content:start;justify-items:end}
 html[dir="rtl"] .hero .wrap>*{direction:rtl;text-align:right;max-width:100%}
 }
+
+/* ===== audit fixes (v45) ===== */
+/* Arabic letterforms need about a pixel more than Latin: nothing under 13 px */
+html[lang="ar"] :is(.crumbs,.crumbs a,.crumb,.crumb a,.kvp-spec dd,.kvp-spec dt,.kvp-cat,.pspec h3,.kvp-spec h3,.sub-nav a,.kvp-chips button,.btn-size,small.btn-size,
+  .kv3d-open small,.phero-img button small,.ptable th,.tag,.kv-f label,.kvn-mini i,.prod-spec li,.cat-body p,.kvpj-more-k,.hero-tag,.hero .btn,.kv3d-hint,
+  .kvn-side h3,.kvn-card i,.cert-row span,.fbot span,a.phone span,.rel-t span,.kv3v-hint,.kv3v-seg button,.kv3v-legend li,.kv3v dd,.kv3v b,.kvpj-count){font-size:13px!important}
+html[lang="ar"] :is(.mm-item i){font-size:13.5px!important}
+html[lang="ar"] .mm-fly-a{font-size:14px!important}
+html[lang="ar"] .ptable td::before{font-family:'IBM Plex Sans Arabic','Inter',sans-serif;letter-spacing:0;text-transform:none;font-size:13px}
+/* the projects rail: the right-to-left entrance offset must end at rest */
+html[dir="rtl"] .kvpr.is-armed.is-in .kvpr-card{transform:none}
+/* direction cues: arrows and progress run right to left */
+html[dir="rtl"] .proc-line{transform:scaleX(-1)}
+html[dir="rtl"] .line .go{transform:scaleX(-1)}
+html[dir="rtl"] .line:hover .go{transform:scaleX(-1) translateX(10px)}
+html[dir="rtl"] :is(.kvp-cat svg,.kv3d-tag svg,.rel-t svg){transform:scaleX(-1)}
+/* fades on horizontally scrolling rows: none on the right-to-left side rather than on the wrong edge */
+html[dir="rtl"] :is(.sub-nav,.sub-nav.kv-l,.sub-nav.kv-r,.sub-nav.kv-l.kv-r){-webkit-mask:none;mask:none}
+html[dir="rtl"] .kv3v-legend{-webkit-mask:linear-gradient(270deg,#000 88%,transparent);mask:linear-gradient(270deg,#000 88%,transparent)}
+/* the 3D viewer badge on the product picture sits in the outer corner, its text from the right */
+html[dir="rtl"] .kv3d-open{right:auto;left:1rem;text-align:right}
+@media(max-width:640px){html[dir="rtl"] .kv3d-open{left:.6rem}}
+/* filter chips: the count stays at the end of its label */
+html[dir="rtl"] .kvp-chips button i,html[dir="rtl"] .kvpj-filters button i{unicode-bidi:isolate}
+/* e-mail and phone are written left to right, aligned with the Arabic fields */
+html[dir="rtl"] .kv-f :is(input[type="email"],input[type="tel"]){direction:ltr;text-align:right}
+/* spec values: no single word left on a line */
+html[lang="ar"] :is(.kvp-spec dd,.kvp-spec dt,.pspec dd){text-wrap:pretty}
+html[dir="rtl"] bdi{unicode-bidi:isolate}
+html[dir="rtl"] bdi.nw{white-space:nowrap}
