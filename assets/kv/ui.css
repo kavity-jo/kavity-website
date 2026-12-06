@@ -950,3 +950,9 @@ html[data-theme="dark"] :is(.eyebrow,.sub-card>span,.rel-t>span,.kv-cta-kick,.pr
 .kv-social-contact a{border-color:var(--line);color:var(--ink)}
 html[data-theme="dark"] .kv-social-contact a{border-color:rgba(255,255,255,.2);color:#fff}
 /* KV SOCIAL END */
+
+/* ===== LANGUAGE SWITCH (v45): EN ⇄ عربي, first item of the header tools ===== */
+.kv-lang{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 .7rem;border:1px solid var(--line);border-radius:999px;font:600 .82rem/1 'Inter','IBM Plex Sans Arabic',sans-serif;color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s}
+.kv-lang[lang="ar"]{font-family:'IBM Plex Sans Arabic','Inter',sans-serif;font-size:.9rem}
+.kv-lang:hover{border-color:var(--red);color:var(--red)}
+html[data-theme="dark"] .kv-lang{color:#fff;border-color:rgba(255,255,255,.28)}

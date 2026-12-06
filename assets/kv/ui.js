@@ -135,11 +135,14 @@
   /* ── technical proposal form: composes an email or a WhatsApp message ── */
   [].forEach.call(d.querySelectorAll('form.kv-form'), function (f) {
     function val (n) { var el = f.elements[n]; return el ? (el.value || '').trim() : ''; }
+    var L = d.documentElement.lang === 'ar'                   /* the Arabic pages send the message in Arabic (v45) */
+      ? { n: 'الاسم', c: 'الشركة', e: 'البريد الإلكتروني', p: 'الهاتف', j: 'المشروع', s: 'النظام', g: 'المرحلة', subj: 'طلب عرض فني' }
+      : { n: 'Name', c: 'Company', e: 'Email', p: 'Phone', j: 'Project', s: 'System', g: 'Stage', subj: 'Technical proposal request' };
     function stage () { var c = f.querySelector('input[name="stage"]:checked'); return c ? c.value : ''; }
     function lines () {
       return [
-        ['Name', val('name')], ['Company', val('company')], ['Email', val('email')], ['Phone', val('phone')],
-        ['Project', val('project')], ['System', val('system')], ['Stage', stage()]
+        [L.n, val('name')], [L.c, val('company')], [L.e, val('email')], [L.p, val('phone')],
+        [L.j, val('project')], [L.s, val('system')], [L.g, stage()]
       ].filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; })
         .concat(['', val('message')]).join('\n');
     }
@@ -164,14 +167,14 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!check(['name', 'email', 'message'])) return;
-      var subj = 'Technical proposal request' + (val('project') ? ' — ' + val('project') : '');
+      var subj = L.subj + (val('project') ? ' — ' + val('project') : '');
       location.href = 'mailto:info.jordan@kabrillc.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines());
       f.classList.add('sent');
     });
     var wa = f.querySelector('[data-wa]');
     if (wa) wa.addEventListener('click', function () {
       if (!check(['name', 'message'])) return;            /* the reply comes on WhatsApp: no e-mail needed */
-      window.open('https://api.whatsapp.com/send?phone=' + wa.getAttribute('data-wa') + '&text=' + encodeURIComponent('Technical proposal request\n' + lines()), '_blank', 'noopener');
+      window.open('https://api.whatsapp.com/send?phone=' + wa.getAttribute('data-wa') + '&text=' + encodeURIComponent(L.subj + '\n' + lines()), '_blank', 'noopener');
     });
   });
 
@@ -226,7 +229,7 @@
 (function(){
   var host=document.querySelector('[data-kv3d]'); if(!host) return;
   var me=document.getElementById('kv-ui-js'), base=me?new URL(me.getAttribute('src'),location.href).href.replace(/ui\.js.*$/,''):'';
-  var url=base+'product3d.js?v=62dd01d3';
+  var url=base+'product3d.js?v=352173f1';
   var b=document.createElement('button'); b.type='button'; b.className='kv3d-open';
   b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.2l8.5-4.7M12 12.2v9"/></svg><span><b>Explore in 3D</b><small>Rotate · exploded view · key data</small></span>';
   host.appendChild(b);
