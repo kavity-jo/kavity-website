@@ -156,20 +156,36 @@
       if (first) { first.focus(); if (first.reportValidity) first.reportValidity(); }
       return !first;
     }
-    var ok = f.querySelector('.kv-form-ok');
-    if (ok && navigator.clipboard) {                         /* no mail app opened? copy the composed message instead */
+    var ok = f.querySelector('.kv-form-err') || f.querySelector('.kv-form-ok');
+    if (ok && navigator.clipboard) {                         /* sending failed? copy the composed message instead */
       var cp = d.createElement('button'); cp.type = 'button'; cp.className = 'kv-copy'; cp.textContent = 'Copy the message';
       cp.addEventListener('click', function () {
-        navigator.clipboard.writeText('To: info.jordan@kabrillc.com\n' + lines()).then(function () { cp.textContent = 'Copied ✓'; setTimeout(function () { cp.textContent = 'Copy the message'; }, 2200); });
+        navigator.clipboard.writeText('To: info@kavityengineering.com\n' + lines()).then(function () { cp.textContent = 'Copied ✓'; setTimeout(function () { cp.textContent = 'Copy the message'; }, 2200); });
       });
       ok.appendChild(d.createTextNode(' ')); ok.appendChild(cp);
     }
+    /* v46: the request is posted to FormSubmit, which forwards it to info@kavityengineering.com (the reply goes to the sender);
+       if that fails the visitor's mail app opens with the same message */
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!check(['name', 'email', 'message'])) return;
       var subj = L.subj + (val('project') ? ' — ' + val('project') : '');
-      location.href = 'mailto:info.jordan@kabrillc.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines());
-      f.classList.add('sent');
+      var btn = f.querySelector('button[type="submit"]'), label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      f.classList.remove('sent', 'failed');
+      var data = { _subject: subj, _template: 'table', _captcha: 'false', _honey: val('_honey'),
+        name: val('name'), email: val('email'), company: val('company'), phone: val('phone'),
+        project: val('project'), system: val('system'), stage: stage(), message: val('message') };
+      function fail () {
+        f.classList.add('failed');
+        location.href = 'mailto:info@kavityengineering.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines());
+      }
+      fetch('https://formsubmit.co/ajax/info@kavityengineering.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && (j.success === true || j.success === 'true')) { f.classList.add('sent'); f.reset(); }
+        else fail();
+      }).catch(fail).then(function () { if (btn) { btn.disabled = false; btn.textContent = label; } });
     });
     var wa = f.querySelector('[data-wa]');
     if (wa) wa.addEventListener('click', function () {
@@ -247,7 +263,7 @@
   if(OFFICIAL.indexOf(h)>=0||/\.translate\.goog$/.test(h)||location.protocol==='file:') return;
   var b=document.createElement('div');
   b.className='kv-copy-note'; b.setAttribute('role','note');
-  b.innerHTML='This is not the official KAVITY website. The official site is <a href="https://www.kavityengineering.com/">www.kavityengineering.com</a> · <a href="mailto:info.jordan@kabrillc.com">info.jordan@kabrillc.com</a>';
+  b.innerHTML='This is not the official KAVITY website. The official site is <a href="https://www.kavityengineering.com/">www.kavityengineering.com</a> · <a href="mailto:info@kavityengineering.com">info@kavityengineering.com</a>';
   document.body.insertBefore(b,document.body.firstChild);
 })();
 
